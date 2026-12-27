@@ -9,7 +9,7 @@ if (line !== line.trim() || line.length > 180 || line.includes('\n')) {
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outDir, { recursive: true });
+mkdirSync(outDir, { recursive: true, mode: 0o755 });
 const outFile = join(outDir, 'entry.txt');
 writeFileSync(outFile, line.trim() + '\n', 'utf8');
 chmodSync(outFile, 0o644);
